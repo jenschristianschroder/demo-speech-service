@@ -121,6 +121,12 @@ Infrastructure-as-code templates are provided in the `infra/` directory using [A
 - Managed Identity with Cognitive Services User role for passwordless auth
 - Separate container apps for the SPA and API
 
+The deployment workflow builds and pushes SHA-tagged images and updates both
+container apps. The SPA template uses single-revision mode. If the deployed SPA
+is configured for multiple revisions, verify the new revision is healthy and
+receiving traffic, then deactivate the old revisions in Azure to remove the
+vulnerable image.
+
 ## License
 
 See [LICENSE](LICENSE) for details.
